@@ -1,7 +1,11 @@
 export const TOKEN_STORAGE_KEY = 'eventpass_token';
 export const AUTH_UNAUTHORIZED_EVENT = 'eventpass:unauthorized';
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
+const API_BASE_URL = (
+  (import.meta.env.VITE_API_URL as string | undefined) ?? ''
+)
+  .trim()
+  .replace(/\/+$/, '');
 
 export class ApiError extends Error {
   public readonly status: number;
