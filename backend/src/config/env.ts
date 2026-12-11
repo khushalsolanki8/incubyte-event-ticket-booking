@@ -23,4 +23,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: parsePort(process.env.PORT),
   databaseUrl: requireEnv('DATABASE_URL'),
+  jwtSecret: requireEnv('JWT_SECRET'),
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
+  corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
 } as const;
